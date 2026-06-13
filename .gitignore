@@ -2,3 +2,6 @@ _site/
 .sass-cache/
 .jekyll-metadata
 .bundle
+
+# Tournament scratch/working drafts (intermediate; winner is promoted to presentation/)
+tournament/
