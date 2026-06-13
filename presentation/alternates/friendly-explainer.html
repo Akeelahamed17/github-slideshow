@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Is AI Bad for the Planet? — A Friendly Explainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* warm, cohesive palette */
+    --cream:#FFF8EE;
+    --cream2:#FFEFD8;
+    --ink:#2E2A39;
+    --ink-soft:#5B5466;
+    --sun:#FFC14D;
+    --sun-deep:#FF9F1C;
+    --leaf:#3DBC7E;
+    --leaf-deep:#1F9D63;
+    --sky:#4DA3FF;
+    --sky-deep:#2E7DE0;
+    --water:#39C0D8;
+    --water-deep:#159FBA;
+    --coral:#FF6B6B;
+    --coral-deep:#E84A4A;
+    --plum:#7C5CD6;
+    --card:#FFFFFF;
+    --shadow:0 18px 40px rgba(70,50,20,.14), 0 4px 12px rgba(70,50,20,.08);
+    --ring:rgba(46,42,57,.10);
+    --font-head:'Baloo 2', system-ui, 'Segoe UI', sans-serif;
+    --font-body:'Nunito', system-ui, 'Segoe UI', sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 700px at 12% -10%, var(--cream2), transparent 60%),
+      radial-gradient(1100px 700px at 100% 110%, #FFE6C2, transparent 55%),
+      var(--cream);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Stage ---------- */
+  #stage{
+    position:fixed; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    padding:84px 40px 88px;
+  }
+  .slide{
+    position:absolute;
+    width:min(1180px, 94vw);
+    height:min(640px, calc(100vh - 150px));
+    background:transparent;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .slide.active{ display:flex; }
+  .slide.active .reveal{ animation:floatUp .62s cubic-bezier(.22,1.2,.4,1) both; }
+  .slide.active .reveal:nth-child(2){ animation-delay:.07s; }
+  .slide.active .reveal:nth-child(3){ animation-delay:.14s; }
+  .slide.active .reveal:nth-child(4){ animation-delay:.21s; }
+  .slide.active .reveal:nth-child(5){ animation-delay:.28s; }
+  .slide.active .reveal[data-d="1"]{ animation-delay:.1s; }
+  .slide.active .reveal[data-d="2"]{ animation-delay:.22s; }
+  .slide.active .reveal[data-d="3"]{ animation-delay:.34s; }
+  .slide.active .reveal[data-d="4"]{ animation-delay:.46s; }
+  .slide.active .reveal[data-d="5"]{ animation-delay:.58s; }
+
+  @keyframes floatUp{
+    from{opacity:0; transform:translateY(24px) scale(.98);}
+    to{opacity:1; transform:none;}
+  }
+
+  /* ---------- Running header ---------- */
+  header.run{
+    position:fixed; top:0; left:0; right:0; height:56px;
+    display:flex; align-items:center; gap:12px;
+    padding:0 26px; z-index:20;
+    pointer-events:none;
+  }
+  .brand{ display:flex; align-items:center; gap:11px; font-family:var(--font-head); font-weight:800; font-size:17px; color:var(--ink); }
+  .brand .dot{ width:30px; height:30px; border-radius:10px; background:linear-gradient(135deg,var(--sun),var(--sun-deep)); display:flex; align-items:center; justify-content:center; box-shadow:0 5px 14px rgba(255,159,28,.4); }
+  .brand small{ font-family:var(--font-body); font-weight:700; color:var(--ink-soft); font-size:12.5px; margin-left:2px; }
+  .run .spacer{ flex:1; }
+  .run .qtag{ font-weight:800; color:var(--ink-soft); font-size:12.5px; background:#fff; padding:6px 14px; border-radius:999px; box-shadow:0 4px 12px rgba(70,50,20,.08); }
+
+  /* ---------- Progress + counter ---------- */
+  #progressWrap{ position:fixed; top:0; left:0; right:0; height:5px; background:rgba(46,42,57,.07); z-index:30; }
+  #progressBar{ height:100%; width:0%; background:linear-gradient(90deg,var(--sun),var(--leaf),var(--sky)); border-radius:0 4px 4px 0; transition:width .45s cubic-bezier(.4,1,.4,1); }
+
+  /* ---------- Nav ---------- */
+  #nav{ position:fixed; bottom:0; left:0; right:0; height:72px; display:flex; align-items:center; justify-content:center; gap:18px; z-index:20; }
+  .navbtn{
+    font-family:var(--font-head); font-weight:700; font-size:15px;
+    border:none; cursor:pointer; color:var(--ink);
+    background:#fff; padding:11px 20px; border-radius:999px;
+    box-shadow:0 6px 16px rgba(70,50,20,.12); display:flex; align-items:center; gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease, opacity .2s;
+  }
+  .navbtn:hover{ transform:translateY(-2px); box-shadow:0 10px 22px rgba(70,50,20,.18); }
+  .navbtn:active{ transform:translateY(0) scale(.97); }
+  .navbtn:disabled{ opacity:.4; cursor:default; transform:none; box-shadow:0 6px 16px rgba(70,50,20,.08); }
+  .navbtn.primary{ background:linear-gradient(135deg,var(--sun),var(--sun-deep)); color:#3a2a06; }
+  #counter{ font-family:var(--font-head); font-weight:700; color:var(--ink-soft); font-size:14px; min-width:62px; text-align:center; background:#fff; padding:8px 14px; border-radius:999px; box-shadow:0 4px 12px rgba(70,50,20,.08); }
+  .dots{ display:flex; gap:7px; align-items:center; }
+  .dots i{ width:8px; height:8px; border-radius:50%; background:rgba(46,42,57,.18); cursor:pointer; transition:all .25s; }
+  .dots i.on{ background:var(--sun-deep); transform:scale(1.35); }
+
+  /* ---------- Typography ---------- */
+  h1,h2,h3{ font-family:var(--font-head); margin:0; line-height:1.05; }
+  .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-weight:800; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--sun-deep); margin-bottom:14px; }
+  .eyebrow .pip{ width:9px; height:9px; border-radius:50%; background:var(--sun-deep); }
+  .slide h2{ font-size:clamp(28px,3.6vw,46px); font-weight:800; letter-spacing:-.01em; }
+  .lede{ font-size:clamp(16px,1.7vw,20px); color:var(--ink-soft); font-weight:600; line-height:1.5; max-width:60ch; }
+  .big-num{ font-family:var(--font-head); font-weight:800; line-height:1; letter-spacing:-.02em; }
+
+  .grid2{ display:grid; grid-template-columns:1.05fr .95fr; gap:38px; align-items:center; }
+  .grid2.flip{ grid-template-columns:.95fr 1.05fr; }
+  @media (max-width:880px){ .grid2,.grid2.flip{ grid-template-columns:1fr; gap:22px; } }
+
+  /* cards */
+  .card{ background:var(--card); border-radius:24px; box-shadow:var(--shadow); padding:26px 28px; }
+  .chip{ display:inline-flex; align-items:center; gap:8px; font-weight:800; font-size:13.5px; padding:7px 14px; border-radius:999px; }
+  .chip.harm{ background:#FFE6E6; color:var(--coral-deep); }
+  .chip.help{ background:#DEF7EA; color:var(--leaf-deep); }
+  .chip.note{ background:#FFF2D6; color:var(--sun-deep); }
+
+  .pill-row{ display:flex; flex-wrap:wrap; gap:10px; }
+  .pill{ background:#fff; border-radius:14px; padding:10px 14px; font-weight:700; color:var(--ink-soft); box-shadow:0 5px 14px rgba(70,50,20,.08); display:flex; align-items:center; gap:9px; font-size:14.5px; }
+
+  .define{ background:linear-gradient(135deg,#FFF6E6,#FFEFD2); border:2px dashed rgba(255,159,28,.5); border-radius:18px; padding:14px 18px; font-weight:700; color:#7a5a14; font-size:14.5px; display:flex; gap:12px; align-items:center; }
+  .define b{ color:var(--sun-deep); }
+
+  /* Title slide */
+  .title-wrap{ text-align:center; }
+  .title-wrap h1{ font-size:clamp(40px,6.4vw,82px); font-weight:800; letter-spacing:-.02em; }
+  .title-wrap h1 .hl{ color:var(--leaf-deep); }
+  .title-wrap .sub{ font-size:clamp(17px,2vw,23px); color:var(--ink-soft); font-weight:700; margin-top:18px; }
+  .title-badge{ display:inline-flex; gap:10px; align-items:center; background:#fff; padding:10px 20px; border-radius:999px; box-shadow:var(--shadow); font-weight:800; color:var(--ink); margin-bottom:26px; font-size:14px; }
+
+  .scene{ display:flex; align-items:center; justify-content:center; }
+
+  /* stat blob */
+  .statblob{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .blob-bg{ position:absolute; inset:-8% ; z-index:0; }
+  .statblob .inner{ position:relative; z-index:1; }
+
+  /* bar chart */
+  .barchart{ display:flex; align-items:flex-end; gap:26px; height:300px; padding:18px 8px 0; }
+  .bar{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:10px; height:100%; }
+  .bar .col{ width:100%; max-width:96px; border-radius:16px 16px 8px 8px; height:0; transition:height 1.1s cubic-bezier(.2,1,.3,1); box-shadow:inset 0 -6px 14px rgba(0,0,0,.08); position:relative; }
+  .bar .cap{ font-family:var(--font-head); font-weight:800; font-size:15px; color:var(--ink-soft); }
+  .bar .val{ font-family:var(--font-head); font-weight:800; font-size:19px; }
+
+  /* comparison icons */
+  .compare-row{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .icondots{ display:flex; flex-wrap:wrap; gap:4px; max-width:280px; }
+  .icondots span{ width:11px; height:11px; border-radius:3px; background:var(--sun); opacity:0; animation:popdot .4s ease both; }
+  @keyframes popdot{ from{opacity:0; transform:scale(0);} to{opacity:.9; transform:scale(1);} }
+
+  /* balance scale */
+  .scale-stage{ display:flex; flex-direction:column; align-items:center; }
+
+  /* footer microcite */
+  .src{ font-size:12px; color:var(--ink-soft); font-weight:700; opacity:.78; margin-top:14px; }
+  .src b{ color:var(--ink); }
+
+  .kicker-num{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .unit{ font-family:var(--font-head); font-weight:800; font-size:clamp(20px,2.4vw,30px); color:var(--ink-soft); }
+
+  ul.clean{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  ul.clean li{ display:flex; gap:12px; align-items:flex-start; font-weight:600; color:var(--ink); font-size:15.5px; line-height:1.4; }
+  ul.clean li .ic{ flex:0 0 auto; margin-top:1px; }
+
+  .twocol-cards{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media (max-width:880px){ .twocol-cards{ grid-template-columns:1fr; } }
+
+  .verdict-final{ text-align:center; }
+  .verdict-final .answer{ font-family:var(--font-head); font-weight:800; font-size:clamp(24px,3vw,40px); line-height:1.12; max-width:22ch; margin:0 auto; }
+  .hl-coral{ color:var(--coral-deep); }
+  .hl-leaf{ color:var(--leaf-deep); }
+  .hl-sun{ color:var(--sun-deep); }
+  .hl-sky{ color:var(--sky-deep); }
+
+  .floaty{ animation:bob 4.5s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+  .floaty.slow{ animation-duration:6s; }
+  .spin-slow{ transform-origin:center; animation:spin 26s linear infinite; }
+  @keyframes spin{ to{transform:rotate(360deg);} }
+  .sway{ transform-origin:bottom center; animation:sway 5s ease-in-out infinite; }
+  @keyframes sway{ 0%,100%{transform:rotate(-3deg);} 50%{transform:rotate(3deg);} }
+
+  .sources-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  @media (max-width:880px){ .sources-grid{ grid-template-columns:1fr 1fr; } }
+  .srccard{ background:#fff; border-radius:16px; padding:14px 16px; box-shadow:0 6px 16px rgba(70,50,20,.08); font-weight:700; font-size:14px; display:flex; gap:10px; align-items:center; }
+  .srccard small{ display:block; color:var(--ink-soft); font-weight:700; font-size:11.5px; margin-top:2px; }
+
+  .hint{ position:fixed; bottom:78px; left:50%; transform:translateX(-50%); font-size:12px; color:var(--ink-soft); font-weight:700; opacity:.6; z-index:15; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important; }
+    .slide.active .reveal{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progressWrap"><div id="progressBar"></div></div>
+
+<header class="run">
+  <div class="brand">
+    <span class="dot" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3a4 4 0 0 1 4 4 4 4 0 0 1 0 8 4 4 0 0 1-8 0 4 4 0 0 1 0-8 4 4 0 0 1 4-4Z" stroke="#3a2a06" stroke-width="1.7"/><circle cx="12" cy="11" r="1.6" fill="#3a2a06"/></svg>
+    </span>
+    AI &amp; the Planet <small>· a friendly explainer</small>
+  </div>
+  <div class="spacer"></div>
+  <div class="qtag">Is AI a massive detriment to the environment?</div>
+</header>
+
+<div id="stage"><!-- slides injected --></div>
+
+<div class="hint">Use ← → or Space to explore</div>
+
+<nav id="nav">
+  <button class="navbtn" id="prevBtn" aria-label="Previous slide">← Back</button>
+  <span id="counter">1 / 15</span>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <button class="navbtn primary" id="nextBtn" aria-label="Next slide">Next →</button>
+</nav>
+
+<script>
+/* ============================================================
+   Hand-built SVG icon library (returns markup strings)
+   ============================================================ */
+const ICONS = {
+  drop:(s=48,c="#39C0D8",c2="#159FBA")=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><path d="M24 4C24 4 9 21 9 31a15 15 0 0 0 30 0C39 21 24 4 24 4Z" fill="url(#dropg)"/><path d="M19 33a5 5 0 0 0 5 5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><defs><linearGradient id="dropg" x1="9" y1="4" x2="39" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="${c}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs></svg>`,
+  bolt:(s=48)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><path d="M27 4 11 27h10l-3 17 19-25H25l2-15Z" fill="url(#boltg)" stroke="#E68A00" stroke-width="1.4" stroke-linejoin="round"/><defs><linearGradient id="boltg" x1="11" y1="4" x2="37" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD66B"/><stop offset="1" stop-color="#FF9F1C"/></linearGradient></defs></svg>`,
+  leaf:(s=48)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><path d="M40 8C18 8 8 20 8 36c0 2 1 4 1 4s14-2 22-10c7-7 9-22 9-22Z" fill="url(#leafg)"/><path d="M10 38C18 30 26 22 36 14" stroke="#0f7a48" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><defs><linearGradient id="leafg" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#6FE3A6"/><stop offset="1" stop-color="#1F9D63"/></linearGradient></defs></svg>`,
+  factory:(s=48)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><path d="M6 42V22l11 7V22l11 7V14h8l2 28H6Z" fill="url(#facg)"/><rect x="33" y="6" width="5" height="10" rx="1.5" fill="#9aa0ad"/><circle cx="14" cy="9" r="3" fill="#cdd2db" opacity=".8"/><circle cx="20" cy="6" r="2.2" fill="#cdd2db" opacity=".6"/><defs><linearGradient id="facg" x1="6" y1="14" x2="38" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#A7AEBD"/><stop offset="1" stop-color="#717A8C"/></linearGradient></defs></svg>`,
+  globe:(s=48)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="19" fill="url(#globeg)"/><path d="M24 5c-6 6-6 32 0 38M24 5c6 6 6 32 0 38M6 18h36M5 30h38" stroke="#fff" stroke-width="1.6" opacity=".75"/><path d="M14 14c5 2 7 8 13 7s9 3 9 3" stroke="#1F9D63" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><defs><linearGradient id="globeg" x1="5" y1="5" x2="43" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#7CC1FF"/><stop offset="1" stop-color="#2E7DE0"/></linearGradient></defs></svg>`,
+  scale:(s=48)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><path d="M24 6v34M12 40h24" stroke="#7a5a14" stroke-width="2.6" stroke-linecap="round"/><path d="M8 12h32" stroke="#7a5a14" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="9" r="3" fill="#FF9F1C"/><path d="M8 12 3 24a5 5 0 0 0 10 0L8 12ZM40 12l-5 12a5 5 0 0 0 10 0l-5-12Z" fill="#FFD66B" stroke="#E68A00" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
+  chip:(s=48)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><rect x="13" y="13" width="22" height="22" rx="4" fill="url(#chipg)"/><rect x="18" y="18" width="12" height="12" rx="2.5" fill="#fff" opacity=".85"/><g stroke="#7C5CD6" stroke-width="2.2" stroke-linecap="round"><path d="M19 13V7M24 13V7M29 13V7M19 41v-6M24 41v-6M29 41v-6M13 19H7M13 24H7M13 29H7M41 19h-6M41 24h-6M41 29h-6"/></g><defs><linearGradient id="chipg" x1="13" y1="13" x2="35" y2="35" gradientUnits="userSpaceOnUse"><stop stop-color="#A98CF0"/><stop offset="1" stop-color="#7C5CD6"/></linearGradient></defs></svg>`,
+  recycle:(s=48)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><path d="M24 8l5 9-4-1M24 8l-5 9M14 38l-4-9 4 2M34 38l4-9-4 2" stroke="#1F9D63" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="24" cy="24" r="20" stroke="#3DBC7E" stroke-width="2" stroke-dasharray="5 7" opacity=".5"/></svg>`,
+  netflix:(s=40)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><rect x="5" y="10" width="38" height="26" rx="4" fill="#2E2A39"/><path d="M20 17l11 7-11 7V17Z" fill="#FF6B6B"/><rect x="14" y="40" width="20" height="3" rx="1.5" fill="#5B5466"/></svg>`,
+  plane:(s=40)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><path d="M6 26l36-13-9 30-7-10-9 7-1-9-10-5Z" fill="url(#pg)"/><defs><linearGradient id="pg" x1="6" y1="13" x2="33" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#7CC1FF"/><stop offset="1" stop-color="#2E7DE0"/></linearGradient></defs></svg>`,
+  chat:(s=40)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><path d="M8 10h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H20l-9 7v-7H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z" fill="url(#cg)"/><circle cx="17" cy="22" r="2.4" fill="#fff"/><circle cx="24" cy="22" r="2.4" fill="#fff"/><circle cx="31" cy="22" r="2.4" fill="#fff"/><defs><linearGradient id="cg" x1="4" y1="10" x2="44" y2="41" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD66B"/><stop offset="1" stop-color="#FF9F1C"/></linearGradient></defs></svg>`,
+  nuclear:(s=44)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="4" fill="#1F9D63"/><g fill="#3DBC7E"><path d="M24 6a18 18 0 0 1 15.6 9l-9.5 5.5A7 7 0 0 0 24 17V6Z"/><path d="M39.6 33A18 18 0 0 1 24 42V31a7 7 0 0 0 6.1-3.5L39.6 33Z"/><path d="M8.4 33 18 27.5A7 7 0 0 0 24 31v11A18 18 0 0 1 8.4 33Z"/></g></svg>`,
+  house:(s=40)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><path d="M24 7 6 22h5v18h26V22h5L24 7Z" fill="url(#hg)"/><rect x="20" y="28" width="8" height="12" rx="1.5" fill="#fff" opacity=".9"/><defs><linearGradient id="hg" x1="6" y1="7" x2="42" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#FFB347"/><stop offset="1" stop-color="#FF6B6B"/></linearGradient></defs></svg>`,
+  check:(s=22,c="#1F9D63")=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="${c}" opacity=".15"/><path d="M7 12.5 10.5 16 17 8.5" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  warn:(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#FF9F1C" opacity=".18"/><path d="M12 7v6" stroke="#E68A00" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="1.4" fill="#E68A00"/></svg>`,
+  cross:(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#FF6B6B" opacity=".16"/><path d="M8 8l8 8M16 8l-8 8" stroke="#E84A4A" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  spark:(s=22,c="#FF9F1C")=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4L12 2Z" fill="${c}"/></svg>`,
+  fire:(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.5-2-.5-2 2 1 3 3 3 5a5.5 5.5 0 0 1-11 0c0-5 5-7 5.5-12Z" fill="#FF6B6B"/></svg>`,
+  clock:(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#2E7DE0" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#2E7DE0" stroke-width="2" stroke-linecap="round"/></svg>`,
+};
+
+/* a soft organic blob background */
+function blob(fill, id){
+  return `<svg class="blob-bg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="${fill}" d="M44,-58C57,-49,67,-36,71,-21C75,-6,72,11,64,25C56,39,42,49,26,57C10,65,-8,71,-25,66C-42,61,-58,45,-65,27C-72,9,-69,-12,-60,-28C-50,-44,-34,-55,-17,-62C0,-69,18,-72,44,-58Z" transform="translate(100 100)"/></svg>`;
+}
+
+/* ============================================================
+   Slides
+   ============================================================ */
+const SLIDES = [];
+
+/* 1. TITLE */
+SLIDES.push(`
+<div class="slide" data-bg>
+  <div class="title-wrap">
+    <div class="title-badge reveal">${ICONS.spark(18)} An objective, kid-friendly explainer</div>
+    <div class="reveal" data-d="1" style="display:flex;justify-content:center;gap:18px;margin-bottom:8px;">
+      <span class="floaty">${ICONS.chip(64)}</span>
+      <span class="floaty slow" style="margin-top:8px">${ICONS.globe(72)}</span>
+      <span class="floaty">${ICONS.leaf(64)}</span>
+    </div>
+    <h1 class="reveal" data-d="2">Is AI <span class="hl">bad</span> for the planet?</h1>
+    <div class="sub reveal" data-d="3">Let's weigh the worry against the facts — in the simplest way possible.</div>
+    <div class="reveal" data-d="4" style="margin-top:26px;">
+      <span class="chip harm" style="margin:0 6px">It might harm Earth</span>
+      <span style="font-weight:800;color:var(--ink-soft)">vs</span>
+      <span class="chip help" style="margin:0 6px">It might help Earth</span>
+    </div>
+  </div>
+</div>`);
+
+/* 2. WHY PEOPLE WORRY */
+SLIDES.push(`
+<div class="slide">
+  <div class="grid2">
+    <div>
+      <div class="eyebrow reveal"><span class="pip"></span>Why people are worried</div>
+      <h2 class="reveal" data-d="1">AI lives in giant<br/>buildings full of computers</h2>
+      <p class="lede reveal" data-d="2" style="margin-top:16px;">Every time you ask AI a question, a far-away <b>data center</b> does the thinking. These are huge warehouses packed with computer chips that run day and night.</p>
+      <div class="define reveal" data-d="3" style="margin-top:18px;">${ICONS.factory(34)}<div><b>Data center</b> = a building full of computers. They need lots of <b>electricity</b> to run and lots of <b>water</b> to stay cool — and that's what worries people.</div></div>
+    </div>
+    <div class="scene reveal" data-d="2">
+      <div class="statblob">
+        <div class="floaty slow">${ICONS.factory(150)}</div>
+        <div style="display:flex;gap:18px;margin-top:6px;">
+          <span class="floaty">${ICONS.bolt(48)}</span>
+          <span class="floaty slow">${ICONS.drop(48)}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`);
+
+/* 3. SCALE / ENERGY  — bar chart */
+SLIDES.push(`
+<div class="slide">
+  <div class="grid2 flip">
+    <div class="scene reveal" data-d="2">
+      <div class="card" style="width:100%;max-width:440px;">
+        <div style="font-weight:800;color:var(--ink-soft);font-size:14px;margin-bottom:6px;">Electricity used by data centers</div>
+        <div class="barchart" id="bc-energy">
+          <div class="bar"><div class="val" data-cu="415" data-suffix=" TWh">0</div><div class="col" data-h="46%" style="background:linear-gradient(180deg,#FFD66B,#FF9F1C)"></div><div class="cap">2024</div></div>
+          <div class="bar"><div class="val" data-cu="485" data-suffix=" TWh">0</div><div class="col" data-h="54%" style="background:linear-gradient(180deg,#7CC1FF,#2E7DE0)"></div><div class="cap">2025</div></div>
+          <div class="bar"><div class="val" data-cu="945" data-suffix=" TWh">0</div><div class="col" data-h="100%" style="background:linear-gradient(180deg,#FF8FA0,#E84A4A)"></div><div class="cap">2030*</div></div>
+        </div>
+        <div class="src">*projected. <b>~1.5% → ~3%</b> of all the world's electricity. Source: <b>IEA</b></div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow reveal"><span class="pip"></span>The scale of it</div>
+      <h2 class="reveal" data-d="1">It's small today —<br/>but growing <span class="hl-coral">fast</span></h2>
+      <div class="define reveal" data-d="2" style="margin-top:16px;">${ICONS.bolt(30)}<div><b>TWh</b> (terawatt-hour) is just a <b>really big unit of electricity</b> — one TWh could power about 70,000 homes for a year.</div></div>
+      <ul class="clean reveal" data-d="3" style="margin-top:16px;">
+        <li><span class="ic">${ICONS.warn()}</span><div>Data-center power grew <b>~17% in 2025</b>; the AI part jumped <b>~50%</b> — while the world's electricity grew just <b>~3%</b>.</div></li>
+        <li><span class="ic">${ICONS.fire()}</span><div>It's growing <b>more than 4× faster</b> than all other electricity demand combined.</div></li>
+      </ul>
+    </div>
+  </div>
+</div>`);
+
+/* 4. PER-QUERY REALITY CHECK */
+SLIDES.push(`
+<div class="slide">
+  <div class="grid2">
+    <div>
+      <div class="eyebrow reveal"><span class="pip"></span>The reality check</div>
+      <h2 class="reveal" data-d="1">One question to AI<br/>uses <span class="hl-leaf">very</span> little</h2>
+      <p class="lede reveal" data-d="2" style="margin-top:14px;">A single chatbot message sips about <b>a quarter of a watt-hour</b> — far less than most people imagine.</p>
+      <div class="pill-row reveal" data-d="3" style="margin-top:18px;">
+        <span class="pill">${ICONS.spark(20)} Google Gemini ≈ <b>0.24&nbsp;Wh</b></span>
+        <span class="pill">${ICONS.chat(20)} OpenAI ≈ <b>0.34&nbsp;Wh</b></span>
+        <span class="pill">${ICONS.chip(20)} Epoch AI ≈ <b>0.3&nbsp;Wh</b></span>
+      </div>
+      <div class="define reveal" data-d="4" style="margin-top:16px;">${ICONS.warn(30)}<div>But careful: newer "thinking" models can use <b>10–40× more</b> per question — and there are <b>billions</b> of questions.</div></div>
+    </div>
+    <div class="scene reveal" data-d="2">
+      <div class="statblob">
+        <div class="blob-bg">${blob('rgba(61,188,126,.16)')}</div>
+        <div class="inner">
+          <div class="big-num" style="font-size:clamp(64px,9vw,120px);color:var(--leaf-deep);"><span data-cu="0.24" data-dec="2">0</span></div>
+          <div class="unit" style="font-size:26px;color:var(--leaf-deep);">Wh per question</div>
+          <div style="margin-top:10px;font-weight:700;color:var(--ink-soft);">about one second of a lightbulb 💡</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`);
+
+/* 5. COMPARISON visual */
+SLIDES.push(`
+<div class="slide">
+  <div style="text-align:center;margin-bottom:6px;">
+    <div class="eyebrow reveal" style="justify-content:center;"><span class="pip"></span>Putting it in perspective</div>
+    <h2 class="reveal" data-d="1">How big is one AI question, really?</h2>
+  </div>
+  <div class="twocol-cards" style="margin-top:22px;">
+    <div class="card reveal" data-d="2">
+      <div class="compare-row">
+        <span class="floaty">${ICONS.netflix(56)}</span>
+        <div><div style="font-weight:800;font-size:18px;">1 hour of Netflix</div><div style="color:var(--ink-soft);font-weight:700;">streaming a show</div></div>
+      </div>
+      <div style="text-align:center;font-family:var(--font-head);font-weight:800;font-size:22px;margin:14px 0;color:var(--sun-deep);">≈ 300 AI questions</div>
+      <div class="icondots" id="dots-netflix" style="justify-content:center;margin:0 auto;"></div>
+    </div>
+    <div class="card reveal" data-d="3">
+      <div class="compare-row">
+        <span class="floaty slow">${ICONS.plane(56)}</span>
+        <div><div style="font-weight:800;font-size:18px;">1 flight across the ocean</div><div style="color:var(--ink-soft);font-weight:700;">one transatlantic trip</div></div>
+      </div>
+      <div style="text-align:center;font-family:var(--font-head);font-weight:800;font-size:22px;margin:14px 0;color:var(--sky-deep);">≈ 3.5 MILLION AI questions</div>
+      <div style="text-align:center;font-weight:700;color:var(--ink-soft);">${ICONS.chat(28)}${ICONS.chat(28)}${ICONS.chat(28)} <span style="font-size:30px;vertical-align:middle">…</span> <span style="font-size:13px">(too many dots to draw!)</span></div>
+    </div>
+  </div>
+  <div class="src reveal" data-d="4" style="text-align:center;">A single question is tiny — it's the <b>billions added up</b> that matter. Source: <b>IEA, Google</b></div>
+</div>`);
+
+/* 6. WATER */
+SLIDES.push(`
+<div class="slide">
+  <div class="grid2 flip">
+    <div class="scene reveal" data-d="2">
+      <div class="statblob">
+        <div class="blob-bg">${blob('rgba(57,192,216,.18)')}</div>
+        <div class="inner">
+          <div class="floaty">${ICONS.drop(110)}</div>
+          <div class="big-num" style="font-size:clamp(40px,6vw,72px);color:var(--water-deep);"><span data-cu="264" data-dec="0">0</span></div>
+          <div class="unit" style="color:var(--water-deep);">billion gallons in 2025</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow reveal"><span class="pip"></span>Water — the most local harm</div>
+      <h2 class="reveal" data-d="1">Cooling the computers<br/>takes a <span style="color:var(--water-deep)">lot</span> of water</h2>
+      <p class="lede reveal" data-d="2" style="margin-top:14px;">AI data centers drank about <b>264 billion gallons</b> in 2025 — roughly <b>550 million gallons every day</b>.</p>
+      <ul class="clean reveal" data-d="3" style="margin-top:14px;">
+        <li><span class="ic">${ICONS.drop(22,'#39C0D8','#159FBA')}</span><div>That's about the yearly water of <b>1.8 million Americans</b>.</div></li>
+        <li><span class="ic">${ICONS.warn()}</span><div>The pain is <b>local</b>: Texas centers used ~49B gallons — often in <b>drought-stressed</b> areas (≈63% of the US was in drought in 2025).</div></li>
+        <li><span class="ic">${ICONS.clock()}</span><div>Could rise toward <b>~600 billion gallons by 2030</b>.</div></li>
+      </ul>
+      <div class="src reveal" data-d="4">Source: <b>Mordor Intelligence, Tom's Hardware</b></div>
+    </div>
+  </div>
+</div>`);
+
+/* 7. CARBON */
+SLIDES.push(`
+<div class="slide">
+  <div class="grid2">
+    <div>
+      <div class="eyebrow reveal"><span class="pip"></span>Carbon — smaller than you'd think</div>
+      <h2 class="reveal" data-d="1">AI's carbon is <span class="hl-leaf">small now</span><br/>but creeping up</h2>
+      <p class="lede reveal" data-d="2" style="margin-top:14px;">All data centers together make about <b>half of one percent</b> of the world's carbon pollution today.</p>
+      <ul class="clean reveal" data-d="3" style="margin-top:14px;">
+        <li><span class="ic">${ICONS.factory(22)}</span><div><b>~182 million tonnes</b> of CO₂ in 2024 — about <b>0.5%</b> of the global total.</div></li>
+        <li><span class="ic">${ICONS.fire()}</span><div>The catch: <b>~56%</b> of that power comes from <b>fossil fuels</b>, and most <b>new</b> demand is met by burning more.</div></li>
+        <li><span class="ic">${ICONS.clock()}</span><div>Headed toward <b>~1% of global CO₂ by 2030</b>.</div></li>
+      </ul>
+      <div class="src reveal" data-d="4">Source: <b>IEA, Goldman Sachs</b></div>
+    </div>
+    <div class="scene reveal" data-d="2">
+      <div class="statblob">
+        <div class="blob-bg">${blob('rgba(124,92,214,.14)')}</div>
+        <div class="inner" style="text-align:center;">
+          <div class="big-num" style="font-size:clamp(56px,9vw,110px);color:var(--plum);"><span data-cu="0.5" data-dec="1">0</span>%</div>
+          <div class="unit" style="color:var(--plum);">of world CO₂ today</div>
+          <div style="margin-top:12px;">${ICONS.globe(80)}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`);
+
+/* 8. E-WASTE */
+SLIDES.push(`
+<div class="slide">
+  <div class="grid2 flip">
+    <div class="scene reveal" data-d="2">
+      <div class="statblob">
+        <div class="blob-bg">${blob('rgba(255,107,107,.14)')}</div>
+        <div class="inner" style="text-align:center;">
+          <div class="floaty">${ICONS.chip(96)}</div>
+          <div class="big-num" style="font-size:clamp(44px,6vw,76px);color:var(--coral-deep);"><span data-cu="2.5" data-dec="1">0</span>M</div>
+          <div class="unit" style="color:var(--coral-deep);">tonnes of e-waste / year by 2030</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow reveal"><span class="pip"></span>The hidden cost: e-waste</div>
+      <h2 class="reveal" data-d="1">The chips wear out —<br/>and become <span class="hl-coral">trash</span></h2>
+      <p class="lede reveal" data-d="2" style="margin-top:14px;">AI's powerful computer chips get swapped out every <b>2–5 years</b>, creating a growing mountain of electronic waste.</p>
+      <ul class="clean reveal" data-d="3" style="margin-top:14px;">
+        <li><span class="ic">${ICONS.warn()}</span><div>Big AI models alone could make <b>~2.5 million tonnes</b> of e-waste a year by 2030.</div></li>
+        <li><span class="ic">${ICONS.factory(22)}</span><div>Each high-end chip carries <b>~200 kg of CO₂</b> just from being built.</div></li>
+        <li><span class="ic">${ICONS.recycle(22)}</span><div>And only <b>~17%</b> of the world's e-waste gets properly recycled.</div></li>
+      </ul>
+      <div class="src reveal" data-d="4">Source: <b>Nature Computational Science</b></div>
+    </div>
+  </div>
+</div>`);
+
+/* 9. EFFICIENCY GAINS */
+SLIDES.push(`
+<div class="slide">
+  <div class="grid2">
+    <div>
+      <div class="eyebrow reveal"><span class="pip"></span>A reason for optimism</div>
+      <h2 class="reveal" data-d="1">Each AI answer is getting<br/><span class="hl-leaf">way</span> more efficient</h2>
+      <p class="lede reveal" data-d="2" style="margin-top:14px;">Engineers are making the same task use far less energy, fast.</p>
+      <ul class="clean reveal" data-d="3" style="margin-top:14px;">
+        <li><span class="ic">${ICONS.check()}</span><div>Google cut the energy of one Gemini question by <b>33×</b> in about a year.</div></li>
+        <li><span class="ic">${ICONS.check()}</span><div>Chip maker AMD got <b>~38×</b> better in one generation.</div></li>
+        <li><span class="ic">${ICONS.check()}</span><div>The best data centers waste very little power (a <b>PUE of 1.2</b>).</div></li>
+      </ul>
+      <div class="define reveal" data-d="4" style="margin-top:14px;">${ICONS.leaf(30)}<div><b>PUE</b> just measures wasted energy. <b>1.0 = perfect</b> (no waste). The closer to 1.0, the greener the building.</div></div>
+    </div>
+    <div class="scene reveal" data-d="2">
+      <div class="statblob">
+        <div class="blob-bg">${blob('rgba(61,188,126,.16)')}</div>
+        <div class="inner" style="text-align:center;">
+          <div class="big-num" style="font-size:clamp(72px,11vw,140px);color:var(--leaf-deep);"><span data-cu="33" data-dec="0">0</span>×</div>
+          <div class="unit" style="color:var(--leaf-deep);">less energy per question</div>
+          <div style="margin-top:10px;font-weight:700;color:var(--ink-soft);">in about ONE year ${ICONS.spark(18,'#1F9D63')}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`);
+
+/* 10. JEVONS PARADOX */
+SLIDES.push(`
+<div class="slide">
+  <div style="text-align:center;">
+    <div class="eyebrow reveal" style="justify-content:center;"><span class="pip"></span>The twist · Jevons Paradox</div>
+    <h2 class="reveal" data-d="1">But "more efficient" can mean <span class="hl-coral">more</span> total energy</h2>
+    <p class="lede reveal" data-d="2" style="margin:14px auto 0;">When something gets cheaper to use, we tend to use a <b>lot</b> more of it.</p>
+  </div>
+  <div class="twocol-cards reveal" data-d="3" style="margin-top:22px;">
+    <div class="card">
+      <div style="font-weight:800;font-size:17px;margin-bottom:8px;">🍿 A simple way to picture it</div>
+      <p style="font-weight:600;color:var(--ink-soft);margin:0;line-height:1.5;">Imagine popcorn gets half the price. You don't save money — you just buy <b>twice as much popcorn</b>! Cheaper AI works the same way: each answer is greener, but we ask for <b>so many more</b> that the total still climbs.</p>
+    </div>
+    <div class="card">
+      <ul class="clean">
+        <li><span class="ic">${ICONS.spark(22,'#1F9D63')}</span><div>Each question: <b>greener</b> every year ✅</div></li>
+        <li><span class="ic">${ICONS.fire()}</span><div>Number of questions: <b>exploding</b> ⬆️</div></li>
+        <li><span class="ic">${ICONS.warn()}</span><div>So total energy <b>keeps rising</b> anyway.</div></li>
+      </ul>
+      <div class="define" style="margin-top:6px;">${ICONS.warn(28)}<div>Efficiency alone won't fix it — we also need <b>clean power</b>.</div></div>
+    </div>
+  </div>
+  <div class="src reveal" data-d="4" style="text-align:center;">Named after William Jevons (1865), who saw better steam engines burn <b>more</b> coal, not less.</div>
+</div>`);
+
+/* 11. AI AS A CLIMATE TOOL */
+SLIDES.push(`
+<div class="slide">
+  <div class="grid2 flip">
+    <div class="scene reveal" data-d="2">
+      <div class="statblob">
+        <div class="blob-bg">${blob('rgba(61,188,126,.18)')}</div>
+        <div class="inner" style="text-align:center;">
+          <div class="floaty">${ICONS.leaf(96)}</div>
+          <div class="big-num" style="font-size:clamp(44px,6.5vw,80px);color:var(--leaf-deep);"><span data-cu="3.2" data-dec="1">0</span>–<span data-cu="5.4" data-dec="1">0</span></div>
+          <div class="unit" style="color:var(--leaf-deep);">billion tonnes CO₂ cut / year by 2035</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow reveal"><span class="pip"></span>The other side of the scale</div>
+      <h2 class="reveal" data-d="1">AI can also be a<br/><span class="hl-leaf">climate helper</span></h2>
+      <p class="lede reveal" data-d="2" style="margin-top:14px;">Smart AI could <b>cut more carbon than it creates</b> — possibly outweighing its own footprint.</p>
+      <ul class="clean reveal" data-d="3" style="margin-top:12px;">
+        <li><span class="ic">${ICONS.bolt(22)}</span><div>Smarter power grids &amp; better <b>renewable forecasting</b>.</div></li>
+        <li><span class="ic">${ICONS.spark(22,'#2E7DE0')}</span><div>Discovering better <b>batteries &amp; materials</b>; finding <b>methane leaks</b>.</div></li>
+        <li><span class="ic">${ICONS.check()}</span><div>IEA: existing AI tools could cut <b>~1,400 Mt CO₂</b> in 2035.</div></li>
+        <li><span class="ic">${ICONS.warn()}</span><div>But this is <b>potential, not guaranteed</b> — it only counts if we actually build it.</div></li>
+      </ul>
+      <div class="src reveal" data-d="4">Source: <b>LSE, IEA, Scientific American</b></div>
+    </div>
+  </div>
+</div>`);
+
+/* 12. WHO'S BUILDING CLEAN */
+SLIDES.push(`
+<div class="slide">
+  <div class="grid2">
+    <div>
+      <div class="eyebrow reveal"><span class="pip"></span>Who's cleaning up their power</div>
+      <h2 class="reveal" data-d="1">Big Tech is buying<br/><span class="hl-sky">clean energy</span> — with an asterisk</h2>
+      <ul class="clean reveal" data-d="2" style="margin-top:16px;">
+        <li><span class="ic">${ICONS.check()}</span><div>The "Big 4" (Meta, Amazon, Google, Microsoft) signed <b>~49% of all corporate clean-energy deals</b> in 2025.</div></li>
+        <li><span class="ic">${ICONS.nuclear(22)}</span><div>Big bet on <b>nuclear</b>: Microsoft is restarting Three Mile Island; Amazon secured <b>1.9 GW</b>; Meta <b>1.1 GW</b>.</div></li>
+      </ul>
+      <div class="define reveal" data-d="3" style="margin-top:16px;background:linear-gradient(135deg,#FFEDED,#FFE0E0);border-color:rgba(232,74,74,.4);color:#8a2020;">${ICONS.warn(30)}<div><b>The asterisk:</b> buying clean energy for the <b>year total</b> isn't the same as clean power <b>24/7</b>. Fossil plants still fill the gaps, and total clean deals actually <b>dipped 10%</b> in 2025.</div></div>
+    </div>
+    <div class="scene reveal" data-d="2">
+      <div class="statblob">
+        <div class="blob-bg">${blob('rgba(77,163,255,.16)')}</div>
+        <div class="inner" style="text-align:center;">
+          <div class="big-num" style="font-size:clamp(64px,10vw,120px);color:var(--sky-deep);"><span data-cu="49" data-dec="0">0</span>%</div>
+          <div class="unit" style="color:var(--sky-deep);">of 2025 clean-energy deals</div>
+          <div style="display:flex;gap:14px;justify-content:center;margin-top:14px;">
+            <span class="floaty">${ICONS.nuclear(44)}</span>
+            <span class="floaty slow">${ICONS.leaf(44)}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`);
+
+/* 13. LOCAL BACKLASH */
+SLIDES.push(`
+<div class="slide">
+  <div class="grid2 flip">
+    <div class="scene reveal" data-d="2">
+      <div class="statblob">
+        <div class="blob-bg">${blob('rgba(255,159,28,.16)')}</div>
+        <div class="inner" style="text-align:center;">
+          <div class="floaty">${ICONS.house(96)}</div>
+          <div class="big-num" style="font-size:clamp(56px,9vw,104px);color:var(--sun-deep);"><span data-cu="267" data-dec="0">0</span>%</div>
+          <div class="unit" style="color:var(--sun-deep);">higher wholesale power<br/>near some data-center hubs</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow reveal"><span class="pip"></span>The harm people actually feel</div>
+      <h2 class="reveal" data-d="1">Neighbors notice it<br/>in their <span class="hl-sun">power bills</span></h2>
+      <p class="lede reveal" data-d="2" style="margin-top:14px;">Where data centers cluster, electricity gets tighter and pricier for everyone nearby.</p>
+      <ul class="clean reveal" data-d="3" style="margin-top:12px;">
+        <li><span class="ic">${ICONS.bolt(22)}</span><div>In <b>Virginia</b>, data centers use over <b>25%</b> of the whole state's electricity.</div></li>
+        <li><span class="ic">${ICONS.warn()}</span><div>Some areas could see power costs <b>over 50% higher</b> by 2030.</div></li>
+        <li><span class="ic">${ICONS.check(22,'#2E7DE0')}</span><div>Fair note: some forecasts may be <b>overblown</b> — "phantom" projects and double-counted requests inflate the numbers.</div></li>
+      </ul>
+      <div class="src reveal" data-d="4">Source: <b>CNBC, Bloomberg, Brookings</b></div>
+    </div>
+  </div>
+</div>`);
+
+/* 14. BALANCE SCALE — centerpiece */
+SLIDES.push(`
+<div class="slide" data-scale>
+  <div style="text-align:center;margin-bottom:4px;">
+    <div class="eyebrow reveal" style="justify-content:center;"><span class="pip"></span>The big weigh-in</div>
+    <h2 class="reveal" data-d="1">So… harm or help? Let's weigh it.</h2>
+  </div>
+  <div class="scale-stage reveal" data-d="2" style="margin-top:6px;">
+    <svg id="scaleSvg" viewBox="0 0 720 360" width="100%" style="max-width:760px;max-height:360px;">
+      <!-- base -->
+      <rect x="345" y="318" width="30" height="22" rx="5" fill="#7a5a14"/>
+      <rect x="300" y="338" width="120" height="14" rx="7" fill="#7a5a14"/>
+      <rect x="354" y="70" width="12" height="252" rx="6" fill="#8a6a1c"/>
+      <circle cx="360" cy="66" r="12" fill="#FF9F1C" stroke="#E68A00" stroke-width="3"/>
+      <!-- rotating beam group -->
+      <g id="beam" style="transform-origin:360px 66px;">
+        <rect x="120" y="60" width="480" height="12" rx="6" fill="#8a6a1c"/>
+        <!-- left strings + pan (HARM) -->
+        <line x1="150" y1="66" x2="150" y2="150" stroke="#b88c2a" stroke-width="3"/>
+        <g id="panL">
+          <path d="M95 150 H205 L185 196 a40 40 0 0 1 -70 0 Z" fill="#FFD7D7" stroke="#E84A4A" stroke-width="2.5"/>
+          <text x="150" y="178" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#E84A4A">HARM</text>
+        </g>
+        <!-- right strings + pan (HELP) -->
+        <line x1="570" y1="66" x2="570" y2="150" stroke="#b88c2a" stroke-width="3"/>
+        <g id="panR">
+          <path d="M515 150 H625 L605 196 a40 40 0 0 1 -70 0 Z" fill="#DEF7EA" stroke="#1F9D63" stroke-width="2.5"/>
+          <text x="570" y="178" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#1F9D63">HELP</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="twocol-cards reveal" data-d="3" style="margin-top:4px;">
+    <div class="card" style="padding:16px 20px;border-top:5px solid var(--coral);">
+      <div class="chip harm" style="margin-bottom:8px;">${ICONS.cross(18)} The HARM side</div>
+      <ul class="clean" style="gap:7px;font-size:14px;">
+        <li><span class="ic">${ICONS.cross(18)}</span>Fastest-growing power demand on Earth</li>
+        <li><span class="ic">${ICONS.cross(18)}</span>Fossil-heavy new supply, water in dry regions</li>
+        <li><span class="ic">${ICONS.cross(18)}</span>Local grid strain, higher bills, e-waste</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:16px 20px;border-top:5px solid var(--leaf);">
+      <div class="chip help" style="margin-bottom:8px;">${ICONS.check(18)} The HELP side</div>
+      <ul class="clean" style="gap:7px;font-size:14px;">
+        <li><span class="ic">${ICONS.check(18)}</span>Tiny per-use cost; efficiency rising fast</li>
+        <li><span class="ic">${ICONS.check(18)}</span>Could cut <b>billions of tonnes</b> of CO₂</li>
+        <li><span class="ic">${ICONS.check(18)}</span>Driving a huge clean-energy buildout</li>
+      </ul>
+    </div>
+  </div>
+</div>`);
+
+/* 15. THE HONEST ANSWER */
+SLIDES.push(`
+<div class="slide">
+  <div class="verdict-final">
+    <div class="eyebrow reveal" style="justify-content:center;"><span class="pip"></span>The honest answer</div>
+    <div class="reveal" data-d="1" style="margin:6px 0 14px;">${ICONS.scale(72)}</div>
+    <div class="answer reveal" data-d="2">
+      <span class="hl-coral">"Massive detriment"</span> overstates it today.<br/>
+      <span class="hl-sky">"Harmless"</span> understates the trajectory.
+    </div>
+    <p class="lede reveal" data-d="3" style="margin:18px auto 0;text-align:center;">Right now AI is a <b>small but fast-growing</b> slice of world energy — a fraction of 1% of global CO₂. The real harm today is <b>local</b> (water, grids, bills). The real risk is the <b>trend</b>.</p>
+    <div class="card reveal" data-d="4" style="margin:20px auto 0;max-width:760px;background:linear-gradient(135deg,#FFF6E6,#FFEFD2);">
+      <div style="font-family:var(--font-head);font-weight:800;font-size:clamp(18px,2.2vw,24px);color:var(--ink);line-height:1.25;">The truth is <span class="hl-sun">conditional</span>: AI is a stress test for our energy choices. Whether it helps or harms the planet is <b>still being written</b> — by decisions made right now.</div>
+    </div>
+    <div class="pill-row reveal" data-d="5" style="justify-content:center;margin-top:16px;">
+      <span class="pill">${ICONS.bolt(20)} Power it <b>clean</b></span>
+      <span class="pill">${ICONS.leaf(20)} Let efficiency <b>outrun</b> demand</span>
+      <span class="pill">${ICONS.spark(20)} Actually <b>deploy</b> its climate uses</span>
+    </div>
+  </div>
+</div>`);
+
+/* 16. SOURCES */
+SLIDES.push(`
+<div class="slide">
+  <div style="text-align:center;margin-bottom:8px;">
+    <div class="eyebrow reveal" style="justify-content:center;"><span class="pip"></span>Where the facts come from</div>
+    <h2 class="reveal" data-d="1">Sources</h2>
+    <p class="lede reveal" data-d="2" style="margin:10px auto 0;text-align:center;">Every number in this explainer traces to published research (June 2026).</p>
+  </div>
+  <div class="sources-grid reveal" data-d="3" style="margin-top:20px;">
+    <div class="srccard">${ICONS.bolt(26)}<div>IEA<small>Energy &amp; AI · Electricity 2026</small></div></div>
+    <div class="srccard">${ICONS.spark(24,'#FF9F1C')}<div>Google<small>2025 Gemini energy study</small></div></div>
+    <div class="srccard">${ICONS.chip(26)}<div>Epoch AI<small>Per-query estimates</small></div></div>
+    <div class="srccard">${ICONS.chat(26)}<div>OpenAI<small>Altman energy figures</small></div></div>
+    <div class="srccard">${ICONS.drop(26)}<div>Mordor Intelligence<small>AI water use</small></div></div>
+    <div class="srccard">${ICONS.factory(26)}<div>Goldman Sachs<small>New-demand emissions</small></div></div>
+    <div class="srccard">${ICONS.recycle(24)}<div>Nature Comp. Science<small>E-waste projections</small></div></div>
+    <div class="srccard">${ICONS.leaf(26)}<div>LSE<small>AI emissions-cut potential</small></div></div>
+    <div class="srccard">${ICONS.globe(26)}<div>Sci. American · MIT Tech Review<small>Climate-tool analysis</small></div></div>
+    <div class="srccard">${ICONS.house(24)}<div>CNBC · Bloomberg · Brookings<small>Grids &amp; prices</small></div></div>
+    <div class="srccard">${ICONS.clock(22)}<div>Tom's Hardware<small>2030 water outlook</small></div></div>
+    <div class="srccard">${ICONS.check(24,'#2E7DE0')}<div>Carbon Brief · Fortune<small>Context &amp; caveats</small></div></div>
+  </div>
+  <div class="src reveal" data-d="4" style="text-align:center;margin-top:18px;">Built as a pure HTML/CSS/SVG explainer · objective by design · ${'thanks for watching '}${ICONS.leaf(18)}</div>
+</div>`);
+
+/* ============================================================
+   Engine: render, navigate, animate
+   ============================================================ */
+const stage = document.getElementById('stage');
+stage.innerHTML = SLIDES.join('');
+const slides = Array.from(stage.querySelectorAll('.slide'));
+const TOTAL = slides.length;
+let idx = 0;
+const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const counter = document.getElementById('counter');
+const progressBar = document.getElementById('progressBar');
+const dotsWrap = document.getElementById('dots');
+
+/* build nav dots */
+slides.forEach((_,i)=>{
+  const d = document.createElement('i');
+  d.addEventListener('click',()=>go(i));
+  dotsWrap.appendChild(d);
+});
+const dotEls = Array.from(dotsWrap.children);
+
+function easeOutCubic(t){ return 1 - Math.pow(1-t, 3); }
+
+/* count-up animation for any [data-cu] within a slide */
+function runCountUps(slide){
+  slide.querySelectorAll('[data-cu]').forEach(el=>{
+    const target = parseFloat(el.getAttribute('data-cu'));
+    const dec = parseInt(el.getAttribute('data-dec')||'0',10);
+    const suffix = el.getAttribute('data-suffix')||'';
+    if(prefersReduce){ el.textContent = target.toFixed(dec)+suffix; return; }
+    const dur = 1100;
+    const start = performance.now();
+    function frame(now){
+      let p = Math.min(1,(now-start)/dur);
+      const v = easeOutCubic(p) * target;
+      el.textContent = v.toFixed(dec)+suffix;
+      if(p<1) requestAnimationFrame(frame);
+      else el.textContent = target.toFixed(dec)+suffix;
+    }
+    requestAnimationFrame(frame);
+  });
+}
+
+/* grow bar-chart columns */
+function runBars(slide){
+  slide.querySelectorAll('.col[data-h]').forEach((col,i)=>{
+    col.style.height='0';
+    const h = col.getAttribute('data-h');
+    setTimeout(()=>{ col.style.height = prefersReduce ? h : h; }, prefersReduce?0:120 + i*160);
+  });
+}
+
+/* comparison dots (Netflix ~ 300 prompts, draw 30 representative dots) */
+function runDots(slide){
+  const wrap = slide.querySelector('#dots-netflix');
+  if(!wrap || wrap.dataset.done) return;
+  wrap.dataset.done='1';
+  const N = 30; // each dot = 10 prompts
+  for(let i=0;i<N;i++){
+    const s = document.createElement('span');
+    s.style.animationDelay = (prefersReduce?0:i*22)+'ms';
+    wrap.appendChild(s);
+  }
+  const note = document.createElement('div');
+  note.style.cssText='width:100%;text-align:center;font-size:11px;color:var(--ink-soft);font-weight:700;margin-top:8px;';
+  note.textContent='(each block ≈ 10 questions)';
+  wrap.appendChild(note);
+}
+
+/* balance scale: tip then settle near level (honest, conditional) */
+function runScale(slide){
+  const beam = slide.querySelector('#beam');
+  if(!beam) return;
+  if(prefersReduce){ beam.style.transform='rotate(0deg)'; return; }
+  // animate: lean to HARM, then to HELP, then settle slightly toward balance
+  const keys = [
+    {t:'rotate(0deg)'},
+    {t:'rotate(8deg)'},   // dips HARM (left) down
+    {t:'rotate(-7deg)'},  // dips HELP (right) down
+    {t:'rotate(3deg)'},
+    {t:'rotate(-1.5deg)'} // settle: ever so slightly unresolved
+  ];
+  if(beam.animate){
+    beam.animate(
+      keys.map(k=>({transform:k.t})),
+      {duration:2600, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards'}
+    );
+  }
+}
+
+function animateSlide(slide){
+  runCountUps(slide);
+  runBars(slide);
+  runDots(slide);
+  runScale(slide);
+}
+
+function go(n){
+  n = Math.max(0, Math.min(TOTAL-1, n));
+  if(n===idx && slides[idx].classList.contains('active')) { return; }
+  slides[idx].classList.remove('active');
+  idx = n;
+  const cur = slides[idx];
+  cur.classList.add('active');
+  counter.textContent = (idx+1)+' / '+TOTAL;
+  progressBar.style.width = ((idx)/(TOTAL-1))*100 + '%';
+  prevBtn.disabled = idx===0;
+  nextBtn.disabled = idx===TOTAL-1;
+  dotEls.forEach((d,i)=>d.classList.toggle('on', i===idx));
+  // run animations after reveal transitions begin
+  requestAnimationFrame(()=>setTimeout(()=>animateSlide(cur), prefersReduce?0:260));
+}
+
+function next(){ go(idx+1); }
+function prev(){ go(idx-1); }
+
+nextBtn.addEventListener('click', next);
+prevBtn.addEventListener('click', prev);
+
+window.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight' || e.key===' ' || e.key==='Spacebar' || e.key==='PageDown'){ e.preventDefault(); next(); }
+  else if(e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); prev(); }
+  else if(e.key==='Home'){ e.preventDefault(); go(0); }
+  else if(e.key==='End'){ e.preventDefault(); go(TOTAL-1); }
+});
+
+/* basic swipe for touch laptops/tablets */
+let tx=0;
+stage.addEventListener('touchstart', e=>{ tx = e.changedTouches[0].clientX; }, {passive:true});
+stage.addEventListener('touchend', e=>{
+  const dx = e.changedTouches[0].clientX - tx;
+  if(Math.abs(dx)>55){ dx<0 ? next() : prev(); }
+}, {passive:true});
+
+/* init */
+counter.textContent = '1 / '+TOTAL;
+go(0);
+</script>
+</body>
+</html>
