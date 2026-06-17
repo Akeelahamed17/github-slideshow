@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Achilles Prehab — Calf &amp; Ankle Routine</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --card: #1a212b;
+    --card-2: #212b37;
+    --accent: #4ade80;
+    --accent-dim: #22c55e;
+    --warn: #fbbf24;
+    --text: #e7edf3;
+    --muted: #9fb0c0;
+    --line: #2c3947;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  header {
+    padding: 32px 20px 20px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
+
+  .banner {
+    background: linear-gradient(180deg, #2a2113, #221b0f);
+    border: 1px solid #4a3a15;
+    color: #f4e4bd;
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin: 18px 0 8px;
+    font-size: 0.92rem;
+  }
+  .banner b { color: var(--warn); }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    color: var(--muted); font-size: 0.85rem; margin: 16px 0 4px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+  .grid { display: grid; gap: 20px; margin-top: 22px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  @media (max-width: 760px) { .card { grid-template-columns: 1fr; } }
+
+  .media {
+    position: relative;
+    background: #0b0f14;
+    aspect-ratio: 16 / 9;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .media video { width: 100%; height: 100%; object-fit: cover; display: block; background:#000; }
+  .placeholder {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; color: var(--muted); text-align: center; padding: 18px;
+  }
+  .placeholder svg { width: 42px; height: 42px; opacity: 0.5; }
+  .placeholder small { font-size: 0.78rem; max-width: 80%; }
+
+  .body { padding: 20px 22px; }
+  .num {
+    display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #0b0f14; background: var(--accent);
+    padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .card h2 { font-size: 1.15rem; margin: 0 0 4px; }
+  .target { color: var(--muted); font-size: 0.82rem; margin: 0 0 12px; }
+  .dose {
+    display: inline-block; font-weight: 600; color: var(--accent);
+    background: rgba(74,222,128,0.10); border: 1px solid rgba(74,222,128,0.25);
+    padding: 4px 10px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 12px;
+  }
+  ul.cues { margin: 6px 0 0; padding-left: 18px; }
+  ul.cues li { margin: 4px 0; }
+  ul.cues li::marker { color: var(--accent-dim); }
+
+  details.prompt {
+    margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 10px;
+  }
+  details.prompt summary {
+    cursor: pointer; color: var(--muted); font-size: 0.8rem; user-select: none;
+  }
+  details.prompt pre {
+    white-space: pre-wrap; font-size: 0.78rem; color: #cdd9e4;
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 12px; margin: 10px 0 0;
+  }
+
+  .pregame {
+    margin-top: 34px; background: var(--card-2);
+    border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; padding: 20px 22px;
+  }
+  .pregame h2 { margin: 0 0 8px; font-size: 1.2rem; }
+  .pregame ol { margin: 8px 0 0; padding-left: 20px; }
+  .pregame li { margin: 5px 0; }
+
+  .rule {
+    margin-top: 22px; background: linear-gradient(180deg, #251417, #1e1012);
+    border: 1px solid #5a2630; border-radius: 14px; padding: 18px 20px;
+    color: #ffd9dd;
+  }
+  .rule b { color: #ff8a96; }
+
+  footer { color: var(--muted); font-size: 0.78rem; text-align: center; padding: 30px 20px 50px; }
+  footer a { color: var(--accent); }
+  @media print {
+    body { background: #fff; color: #000; }
+    .media { display: none; }
+    .card { grid-template-columns: 1fr; break-inside: avoid; border-color:#ccc; }
+    details.prompt { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Achilles Prehab — Calf &amp; Ankle Routine</h1>
+  <p class="sub">Building tendon capacity &amp; stiffness so a hard cut lands inside your margin, not at the edge of it. Strength block on your lower day, lighter pieces 2–3×/week. Think 12 weeks, not 2.</p>
+
+  <div class="banner">
+    <b>⚠ About the clips:</b> these are AI-generated demonstrations for a general visual of the movement pattern — they are <b>not</b> a substitute for a coach checking your form. If a movement causes sharp pain (vs. normal working burn), stop.
+  </div>
+
+  <div class="legend">
+    <span><span class="dot"></span> Tempo matters more than load — slow and controlled</span>
+    <span><span class="dot" style="background:var(--warn)"></span> Soleus work (bent knee) is non-negotiable for you</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+
+    <!-- 1 -->
+    <article class="card">
+      <div class="media">
+        <video controls preload="metadata" playsinline poster="" onerror="this.style.display='none'" onloadeddata="this.previousElementSibling && (this.parentElement.querySelector('.placeholder').style.display='none')">
+          <source src="videos/1-isometric-calf-hold.mp4" type="video/mp4" />
+        </video>
+        <div class="placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <small>Drop <code>videos/1-isometric-calf-hold.mp4</code> here</small>
+        </div>
+      </div>
+      <div class="body">
+        <span class="num">Exercise 1</span>
+        <h2>Isometric Calf Holds</h2>
+        <p class="target">Single-leg heel-raise hold · stiffens &amp; calms the tendon · great pre-game primer</p>
+        <span class="dose">5 × 30–45s hold · mid-range</span>
+        <ul class="cues">
+          <li>Rise onto the ball of one foot to a mid-height position — not all the way up.</li>
+          <li>Hold dead still. Steady ankle, no bouncing or sinking.</li>
+          <li>Hold a wall/rack for balance only, not to take load off the calf.</li>
+        </ul>
+        <details class="prompt"><summary>Show video generation prompt</summary><pre>Instructional fitness demo, clear full-body side view, plain studio background, neutral lighting: an athletic adult stands on one leg, rises onto the ball of the foot to a mid-height position and holds an isometric single-leg calf raise dead still, fingertips lightly on a rack for balance. Steady locked-off camera, no cuts. 10 seconds.</pre></details>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="card">
+      <div class="media">
+        <video controls preload="metadata" playsinline onloadeddata="this.parentElement.querySelector('.placeholder').style.display='none'">
+          <source src="videos/2-heavy-slow-calf-raise.mp4" type="video/mp4" />
+        </video>
+        <div class="placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <small>Drop <code>videos/2-heavy-slow-calf-raise.mp4</code> here</small>
+        </div>
+      </div>
+      <div class="body">
+        <span class="num">Exercise 2</span>
+        <h2>Heavy Slow Calf Raises — Straight Knee</h2>
+        <p class="target">Gastrocnemius · leg-press calf press or Smith machine</p>
+        <span class="dose">3–4 × 6–8 · 3s up / 3s down</span>
+        <ul class="cues">
+          <li>Keep the knee straight throughout — this biases the gastroc.</li>
+          <li>Heavy load, but the tempo never breaks: 3 seconds up, 3 seconds down.</li>
+          <li>Full range — deep stretch at the bottom, tall at the top.</li>
+        </ul>
+        <details class="prompt"><summary>Show video generation prompt</summary><pre>Instructional fitness demo, clear side view, plain gym background: an athletic adult performs a heavy slow standing calf raise with straight knees on a Smith machine, rising onto the toes over 3 seconds and lowering over 3 seconds through a full range of motion. Controlled tempo, steady locked-off camera, no cuts. 10 seconds.</pre></details>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="card">
+      <div class="media">
+        <video controls preload="metadata" playsinline onloadeddata="this.parentElement.querySelector('.placeholder').style.display='none'">
+          <source src="videos/3-seated-calf-raise.mp4" type="video/mp4" />
+        </video>
+        <div class="placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <small>Drop <code>videos/3-seated-calf-raise.mp4</code> here</small>
+        </div>
+      </div>
+      <div class="body">
+        <span class="num">Exercise 3</span>
+        <h2>Seated / Bent-Knee Calf Raises</h2>
+        <p class="target">Soleus · the muscle that eats jumping &amp; deceleration load — <b>don't skip this one</b></p>
+        <span class="dose">3 × 10–12 · same slow tempo</span>
+        <ul class="cues">
+          <li>Knee bent ~90° puts the soleus under the work and takes the gastroc out.</li>
+          <li>Weight across the lower thigh; press up onto the balls of the feet.</li>
+          <li>Slow and controlled, full range — pause briefly at the top.</li>
+        </ul>
+        <details class="prompt"><summary>Show video generation prompt</summary><pre>Instructional fitness demo, clear side view, plain gym background: an athletic adult performs a seated bent-knee calf raise on a seated calf machine, knees bent ninety degrees with a pad across the lower thighs, pressing up onto the balls of the feet and lowering slowly through full range. Controlled tempo, steady locked-off camera, no cuts. 10 seconds.</pre></details>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="card">
+      <div class="media">
+        <video controls preload="metadata" playsinline onloadeddata="this.parentElement.querySelector('.placeholder').style.display='none'">
+          <source src="videos/4-eccentric-heel-drop.mp4" type="video/mp4" />
+        </video>
+        <div class="placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <small>Drop <code>videos/4-eccentric-heel-drop.mp4</code> here</small>
+        </div>
+      </div>
+      <div class="body">
+        <span class="num">Exercise 4</span>
+        <h2>Eccentric Heel Drops Off a Step</h2>
+        <p class="target">Alfredson-style · do both straight-knee and bent-knee versions</p>
+        <span class="dose">3 × 15 each · lower over 3–5s</span>
+        <ul class="cues">
+          <li>Balls of the feet on the edge of a step, heels hanging off.</li>
+          <li>Push up with <b>both</b> legs, shift to <b>one</b>, then lower that heel below the step over 3–5s.</li>
+          <li>Run a straight-knee set and a bent-knee set to hit gastroc and soleus.</li>
+        </ul>
+        <details class="prompt"><summary>Show video generation prompt</summary><pre>Instructional fitness demo, clear side view, plain background: an athletic adult stands on the edge of a step with the balls of both feet, heels hanging off. They push up on both feet, shift weight to one leg, then slowly lower that heel below the step level over four seconds in an eccentric calf heel drop. Controlled tempo, steady locked-off camera, no cuts. 10 seconds.</pre></details>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="card">
+      <div class="media">
+        <video controls preload="metadata" playsinline onloadeddata="this.parentElement.querySelector('.placeholder').style.display='none'">
+          <source src="videos/5-knee-to-wall.mp4" type="video/mp4" />
+        </video>
+        <div class="placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <small>Drop <code>videos/5-knee-to-wall.mp4</code> here</small>
+        </div>
+      </div>
+      <div class="body">
+        <span class="num">Exercise 5</span>
+        <h2>Ankle Dorsiflexion Mobility (Knee-to-Wall)</h2>
+        <p class="target">Stiff ankles dump force straight onto the tendon · do daily</p>
+        <span class="dose">2 × 10 / side · daily</span>
+        <ul class="cues">
+          <li>Foot a few inches from the wall; drive the knee forward to touch the wall.</li>
+          <li>Heel stays flat on the floor — that's the rule that makes it count.</li>
+          <li>Edge the foot back each rep to find the limit of your range.</li>
+        </ul>
+        <details class="prompt"><summary>Show video generation prompt</summary><pre>Instructional mobility demo, clear side view, plain background: an athletic adult does a knee-to-wall ankle dorsiflexion stretch, front foot a few inches from a wall, driving the knee forward to touch the wall while the heel stays flat on the floor, then returning. Controlled, steady locked-off camera, no cuts. 10 seconds.</pre></details>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="card">
+      <div class="media">
+        <video controls preload="metadata" playsinline onloadeddata="this.parentElement.querySelector('.placeholder').style.display='none'">
+          <source src="videos/6-pogo-hops.mp4" type="video/mp4" />
+        </video>
+        <div class="placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <small>Drop <code>videos/6-pogo-hops.mp4</code> here</small>
+        </div>
+      </div>
+      <div class="body">
+        <span class="num">Exercise 6</span>
+        <h2>Pogo Hops</h2>
+        <p class="target">Trains the stretch-shortening cycle · add once 1–5 feel easy (~few weeks in) · ramp slowly</p>
+        <span class="dose">3 × 20 · low, fast ankle bounces</span>
+        <ul class="cues">
+          <li>Stiff ankle, minimal knee bend — the bounce comes from the ankle, not the legs.</li>
+          <li>Stay on the balls of the feet; short ground contact, light and springy.</li>
+          <li>So the live game isn't the first time the tendon sees speed.</li>
+        </ul>
+        <details class="prompt"><summary>Show video generation prompt</summary><pre>Instructional plyometric demo, clear full-body front view, plain background: an athletic adult performs low fast pogo hops in place, staying on the balls of the feet with a stiff ankle and minimal knee bend, short springy ground contacts. Controlled rhythm, steady locked-off camera, no cuts. 10 seconds.</pre></details>
+      </div>
+    </article>
+
+  </div>
+
+  <section class="pregame">
+    <h2>Before Every Basketball Game (5–10 min)</h2>
+    <p style="margin:0;color:var(--muted)">Never let the first explosive rep of the day be a competitive possession — that's the Durant lesson made practical.</p>
+    <ol>
+      <li>Knee-to-wall mobility — a few reps each side.</li>
+      <li>2 × 12 calf raises.</li>
+      <li>2 × 10 easy pogo hops.</li>
+    </ol>
+  </section>
+
+  <section class="rule">
+    <b>The one rule that rewrites both stories:</b> any calf tightness, a knot, or a "someone kicked me in the back of the leg" feeling — <b>stop. Don't play through it, don't rush the return.</b> Treat a calf tweak as an Achilles early-warning, not a minor muscle thing.
+  </section>
+</div>
+
+<footer>
+  Educational prehab guide — not medical advice. AI-generated demo clips show the general pattern only.<br />
+  Open this file in any browser. Use your browser's Print → Save as PDF for a printable version (videos are hidden in print).
+</footer>
+</body>
+</html>
