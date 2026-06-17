@@ -4,14 +4,18 @@
 clip exists, the card shows a "drop file here" placeholder; once the file is
 present the `<video>` player takes over automatically.
 
-| File | Exercise |
-|------|----------|
-| `1-isometric-calf-hold.mp4`   | Isometric calf holds |
-| `2-heavy-slow-calf-raise.mp4` | Heavy slow calf raises (straight knee) |
-| `3-seated-calf-raise.mp4`     | Seated / bent-knee calf raises |
-| `4-eccentric-heel-drop.mp4`   | Eccentric heel drops off a step |
-| `5-knee-to-wall.mp4`          | Ankle dorsiflexion (knee-to-wall) |
-| `6-pogo-hops.mp4`             | Pogo hops |
+| File | Exercise | Status |
+|------|----------|--------|
+| `1-isometric-calf-hold.mp4`   | Isometric calf holds | pending credits |
+| `2-heavy-slow-calf-raise.mp4` | Heavy slow calf raises (straight knee) | pending credits |
+| `3-seated-calf-raise.mp4`     | Seated / bent-knee calf raises | pending credits |
+| `4-eccentric-heel-drop.mp4`   | Eccentric heel drops off a step | ✅ generated (veo3_1_lite, 4s) |
+| `5-knee-to-wall.mp4`          | Ankle dorsiflexion (knee-to-wall) | pending credits |
+| `6-pogo-hops.mp4`             | Pogo hops | ✅ generated (veo3_1_lite, 4s) |
+
+Two clips (#4, #6) were generated on the free plan's 10 credits (≈4 cr each at
+4s). The remaining four need more credits — a full 10-second `kling3_0_turbo`
+clip is ~15 credits each, so the other four are ~60 credits.
 
 ## Generating the clips with Hypogen (Higgsfield)
 
